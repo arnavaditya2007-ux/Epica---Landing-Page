@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epica - Immersive Story Reading</title>
+    <meta name="description"
+        content="Experience uninterrupted storytelling with Epica. Zero ads, complete offline access, and an immersive reading interface.">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="narrative-overlay">
+        <div id="narrativeText" class="narrative-text"></div>
+    </div>
+
+    <div class="background-animation">
+        <!-- Flowing Gradient Waves -->
+        <svg class="flowing-waves" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path class="wave wave-1" d="M0,30 Q25,50 50,30 T100,30 L100,100 L0,100 Z" />
+            <path class="wave wave-2" d="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z" />
+            <path class="wave wave-3" d="M0,70 Q25,90 50,70 T100,70 L100,100 L0,100 Z" />
+        </svg>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <!-- Floating Artifacts (SVGs) -->
+        <div class="artifact art-book" data-parallax="0.05">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+        </div>
+        <div class="artifact art-star" data-parallax="0.08">
+            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+            </svg>
+        </div>
+        <div class="artifact art-leaf" data-parallax="0.03">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8a13 13 0 0 1-13 13L11 20z"></path>
+                <path d="M9 21c0-4.5 3.5-9 3.5-9"></path>
+            </svg>
+        </div>
+        <div class="artifact art-heart" data-parallax="0.06">
+            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                </path>
+            </svg>
+        </div>
+        <!-- New Artifacts -->
+        <div class="artifact art-cup" data-parallax="0.04">
+            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+        </div>
+        <div class="artifact art-bookmark" data-parallax="0.07">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+        <canvas id="particleCanvas"></canvas>
+        <!-- Fairy Trail SVG -->
+        <svg class="fairy-trail-svg" viewBox="0 0 100 1000" preserveAspectRatio="none">
+            <path id="fairyPath" d="M50,0 Q60,100 40,200 T50,400 T60,600 T40,800 T50,1000" fill="none" stroke="var(--accent-glow)" stroke-width="0.5" stroke-dasharray="2,2"/>
+        </svg>
+    </div>
+    <div class="cursor-spotlight"></div>
+    <div class="background-overlay"></div>
+
+    <nav class="navbar hidden-element">
+        <div class="logo logo-shine">Epica.</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#personal">Personal Space</a>
+            <a href="#vision">Future Vision</a>
+        </div>
+    </nav>
+
+    <header class="hero story-chapter" data-chapter="1">
+        <div class="hero-content hidden-element">
+            <div class="badge">Distraction-Free Reading</div>
+            <h1 class="hero-title">Lose Yourself in<br><span>Every Story.</span></h1>
+            <p class="hero-subtitle">The ultimate uninterrupted storytelling experience. Zero ads. No internet required.
+                100% free forever.</p>
+            <div class="hero-cta">
+                <a href="https://play.google.com/store/apps/details?id=com.techosis.epica&hl=en_IN" target="_blank"
+                    class="play-store-btn hero-play-btn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M17.523 15.3414L20.355 12.5094C21.463 11.4014 21.463 9.59841 20.355 8.49041L17.523 5.65841C17.151 5.28641 16.549 5.28641 16.177 5.65841C15.805 6.03041 15.805 6.63241 16.177 7.00441L18.172 8.99941H10C7.791 8.99941 6 10.7904 6 12.9994V17.9994C6 18.5514 6.448 18.9994 7 18.9994C7.552 18.9994 8 18.5514 8 17.9994V12.9994C8 11.8964 8.897 10.9994 10 10.9994H18.172L16.177 12.9944C15.805 13.3664 15.805 13.9684 16.177 14.3404C16.549 14.7124 17.151 14.7124 17.523 14.3404V15.3414Z"
+                                fill="currentColor" />
+                        </svg>
+                    </span>
+                    <div class="btn-text">
+                        <span class="small-text">GET IT ON</span>
+                        <span class="main-text">Google Play</span>
+                    </div>
+                </a>
+                <a href="#features" class="btn-secondary">Explore Features</a>
+            </div>
+        </div>
+        <div class="hero-visual hidden-element delay-1">
+            <div class="glass-card mockup-container">
+                <img src="assets/light_hero_ui.png" alt="Epica App Interface" class="mockup-img">
+                <div class="glow-effect"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="trending" class="trending-section story-chapter" data-chapter="2">
+        <div class="section-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="var(--bg-color)" opacity="0.05"></path></svg></div>
+        <div class="section-header hidden-element">
+            <h2>Featured Stories</h2>
+            <p>Dive into a few of our most popular titles, directly from the Epica collection.</p>
+        </div>
+        <div class="story-grid">
+            <div class="story-card hidden-element delay-1">
+                <div class="story-cover" style="background-image: url('assets/arena.png');"></div>
+                <div class="story-info">
+                    <span class="story-genre">Action & Combat</span>
+                    <h3>Arena of Champions</h3>
+                    <p>Kael, 'The Ghost', must face his past when a young man seeking vengeance challenges him in the
+                        Crucible.</p>
+                    <button class="read-snippet-btn" data-story="arena">Read Teaser &rarr;</button>
+                </div>
+            </div>
+            <div class="story-card hidden-element delay-2">
+                <div class="story-cover" style="background-image: url('assets/sword.png');"></div>
+                <div class="story-info">
+                    <span class="story-genre">Mystery & History</span>
+                    <h3>The Sword of the Betrayed</h3>
+                    <p>Professor Marcus Thorne discovers that a legendary artifact is a fake, leading him into a deadly
+                        conspiracy.</p>
+                    <button class="read-snippet-btn" data-story="sword">Read Teaser &rarr;</button>
+                </div>
+            </div>
+            <div class="story-card hidden-element delay-3">
+                <div class="story-cover" style="background-image: url('assets/dragons.png');"></div>
+                <div class="story-info">
+                    <span class="story-genre">Epic Fantasy</span>
+                    <h3>War of the Twin Dragons</h3>
+                    <p>A princess and a captain journey to a forbidden mountain to awaken an ancient power and save
+                        their kingdom.</p>
+                    <button class="read-snippet-btn" data-story="dragons">Read Teaser &rarr;</button>
+                </div>
+            </div>
+            <!-- Lore Testimonials -->
+            <div class="lore-testimonials">
+                <div class="lore-bubble hidden-element delay-1">
+                    <p>"The Crucible demands everything. Epica captures every drop of that intensity."</p>
+                    <cite>— Kael, The Ghost</cite>
+                </div>
+                <div class="lore-bubble hidden-element delay-3">
+                    <p>"I finally found a place where my research isn't interrupted by noise."</p>
+                    <cite>— Prof. Marcus Thorne</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Modal -->
+    <div id="storyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <span class="modal-genre" id="modalGenre"></span>
+                    <h2 id="modalTitle"></h2>
+                </div>
+                <div class="modal-text" id="modalText"></div>
+                <div class="modal-footer">
+                    <p>Continue reading in the Epica app.</p>
+                    <a href="https://play.google.com/store/apps/details?id=com.techosis.epica&hl=en_IN" target="_blank"
+                        class="play-store-btn small-btn">
+                        <span class="btn-icon">
+                            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256.6L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-10.3 18-28.5-1.2-36.3zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"
+                                    fill="currentColor" />
+                            </svg>
+                        </span>
+                        <div class="btn-text">
+                            <span class="main-text">Get App</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section id="quotes" class="quotes-section story-chapter" data-chapter="2">
+        <div class="quote-container hidden-element">
+            <span class="quote-icon">“</span>
+            <div class="quote-content">
+                <p id="dailyQuote">The sand of the arena shifted under Kael’s boots, every grain a reminder of the
+                    thousands who had fallen before him.</p>
+                <cite id="quoteAuthor">— Arena of Champions</cite>
+            </div>
+            <div class="quote-progress-bar"></div>
+        </div>
+    </section>
+    <section id="features" class="features-section story-chapter" data-chapter="3">
+        <div class="section-header hidden-element">
+            <h2>Designed for Your Well-being</h2>
+            <p>Every element is crafted to pull you deeper into the narrative while keeping you relaxed.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card hidden-element delay-1">
+                <div class="feature-icon"><img src="assets/meditation.png" alt="Meditation Icon"></div>
+                <h3>Relax Before You Read</h3>
+                <p>Take a breath with our built-in 2-minute meditation feature to clear your mind for the story.</p>
+            </div>
+            <div class="feature-card hidden-element delay-2">
+                <div class="feature-icon"><img src="assets/eyecare.png" alt="Eye Care Icon"></div>
+                <h3>Eye Care Protection</h3>
+                <p>Inbuilt night light and blue radiation protection filters to keep your eyes safe during late-night
+                    reads.</p>
+            </div>
+            <div class="feature-card hidden-element delay-3">
+                <div class="feature-icon"><img src="assets/modes.png" alt="Reading Modes Icon"></div>
+                <h3>Story & Dark Modes</h3>
+                <p>Switch between Reading Mode, Story Mode, and true Dark Mode for the ultimate comfort.</p>
+            </div>
+            <div class="feature-card hidden-element delay-4">
+                <div class="feature-icon"><img src="assets/bedtime.png" alt="Bedtime Icon"></div>
+                <h3>Bedtime Stories</h3>
+                <p>A curated special section for stories designed to help you drift off into a peaceful sleep.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="personal" class="personal-section story-chapter" data-chapter="4">
+        <div class="section-header hidden-element">
+            <h2>Your Personal Space</h2>
+            <p>Epica is more than an app; it's your digital sanctuary.</p>
+        </div>
+        <div class="personal-grid">
+            <div class="personal-card hidden-element delay-1">
+                <div class="feature-icon"><img src="assets/diary.png" alt="Diary Icon"></div>
+                <h3>Personal Diary</h3>
+                <p>Reflect on your day by writing your own private diary entries right before bed.</p>
+            </div>
+            <div class="personal-card hidden-element delay-2">
+                <div class="feature-icon"><img src="assets/creator.png" alt="Creator Icon"></div>
+                <h3>Be the Author</h3>
+                <p>Unleash your creativity. Write, save, and manage your very own stories within the app.</p>
+            </div>
+            <div class="personal-card hidden-element delay-3">
+                <div class="feature-icon"><img src="assets/achievements.png" alt="Achievements Icon"></div>
+                <h3>Achievements</h3>
+                <p>Earn badges for your milestones, like writing your first story or completing a reading streak.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fun" class="fun-section story-chapter" data-chapter="5">
+        <div class="section-header hidden-element">
+            <h2>More Than Just Words</h2>
+            <p>Discover fun surprises hidden within your library.</p>
+        </div>
+        <div class="fun-grid">
+            <div class="fun-card hidden-element delay-1">
+                <div class="feature-icon"><img src="assets/discover.png" alt="Discover Icon"></div>
+                <h3>Smart Discover</h3>
+                <p>Our discovery engine suggests your next favorite story based on your unique tastes.</p>
+            </div>
+            <div class="fun-card hidden-element delay-2">
+                <div class="feature-icon"><img src="assets/pingpong.png" alt="Ping Pong Icon"></div>
+                <h3>Mini Games</h3>
+                <p>Take a break from reading and enjoy a quick game of inbuilt Ping Pong!</p>
+            </div>
+            <div class="fun-card hidden-element delay-3">
+                <div class="feature-icon"><img src="assets/invite.png" alt="Invite Icon"></div>
+                <h3>Invite Friends</h3>
+                <p>Share the magic of Epica with your friends and invite them to join the community.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="vision-section story-chapter" data-chapter="6">
+        <div class="vision-container hidden-element">
+            <div class="vision-badge">Future Vision</div>
+            <h2>What's Next for <span>Epica</span>?</h2>
+            <p>We are constantly evolving to make your reading experience even more magical. Here is what we're working
+                on:</p>
+            <div class="vision-grid">
+                <div class="vision-item">
+                    <div class="feature-icon vision-feature-icon"><img src="assets/ai.png" alt="AI Icon"></div>
+                    <h4>Inbuilt AI Assistant</h4>
+                    <p>A smart companion to help you navigate lore and suggest plots.</p>
+                </div>
+                <div class="vision-item">
+                    <div class="feature-icon vision-feature-icon"><img src="assets/donation_new.png"
+                            alt="Donation Icon"></div>
+                    <h4>Donation Support</h4>
+                    <p>A way for users to support the project and help us stay ad-free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="immersion" class="immersion-section story-chapter" data-chapter="7">
+        <div class="immersion-content hidden-element">
+            <h2>Feel the <span>Story</span>.</h2>
+            <div class="interface-previewer">
+                <div class="preview-toolbar">
+                    <button class="preview-btn" onclick="togglePreviewFilter('sepia')">Eye Care</button>
+                    <button class="preview-btn" onclick="togglePreviewFilter('dark')">Night Mode</button>
+                    <button class="preview-btn" onclick="togglePreviewFilter('reset')">Reset</button>
+                </div>
+                <div class="preview-window" id="previewWindow">
+                    <p>"The woods began where the garden path ended, a wall of ancient, towering pines that rusted with secrets. Elara had always known the forest was alive..."</p>
+                </div>
+            </div>
+            <p>Our elegant interface fades into the background, letting the words take center stage. Discover the joy of reading, reimagined for the modern era.</p>
+            <div class="immersion-cta">
+                <a href="https://play.google.com/store/apps/details?id=com.techosis.epica&hl=en_IN" target="_blank"
+                    class="play-store-btn large-play-btn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256.6L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-10.3 18-28.5-1.2-36.3zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"
+                                fill="currentColor" />
+                        </svg>
+                    </span>
+                    <div class="btn-text">
+                        <span class="small-text">Download Now</span>
+                        <span class="main-text">Start Your Epic Journey</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Whimsical Footer Section -->
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="var(--bg-color)" opacity="0.1"></path>
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="var(--bg-color)" opacity="0.3" transform="rotate(180 600 60)"></path>
+            </svg>
+        </div>
+        
+        <div class="footer-content-new">
+            <div class="footer-orb f-orb-1"></div>
+            <div class="footer-orb f-orb-2"></div>
+            
+            <div class="footer-main-card">
+                <div class="footer-brand-info">
+                    <h2 class="footer-logo">Epica<span>.</span></h2>
+                    <p class="footer-tagline">Where every word is a journey.</p>
+                    <a href="https://play.google.com/store/apps/details?id=com.techosis.epica" target="_blank" class="footer-play-btn-cute">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5L19,12L3,20.5Z"/></svg>
+                        Get it on Play Store
+                    </a>
+                </div>
+                <div class="footer-links-new">
+                    <h4>Explore</h4>
+                    <div class="footer-btn-group">
+                        <a href="#features" class="footer-nav-btn">Features</a>
+                        <a href="#personal" class="footer-nav-btn">Sanctuary</a>
+                        <a href="mailto:support@techosis.co" class="footer-nav-btn contact-btn">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-bar">
+                <p>&copy; 2026 Epica Magic • All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Progress Vine -->
+    <div class="scroll-vine-container">
+        <div class="scroll-vine" id="scrollVine"></div>
+    </div>
+
+    <!-- Epica Spirit Mascot -->
+    <div class="mascot-container" id="epicaMascot">
+        <div class="mascot-speech-bubble">Hi there! Ready for a story?</div>
+        <svg class="mascot-svg" viewBox="0 0 100 100">
+            <!-- Cute Robot Mascot -->
+            <rect x="25" y="30" width="50" height="40" rx="15" fill="var(--card-bg)" stroke="var(--accent-color)"
+                stroke-width="2" />
+            <rect x="35" y="40" width="30" height="20" rx="5" fill="var(--bg-color)" stroke="var(--glass-border)"
+                stroke-width="1" />
+            <circle class="mascot-eye left" cx="42" cy="50" r="3" fill="var(--accent-color)" />
+            <circle class="mascot-eye right" cx="58" cy="50" r="3" fill="var(--accent-color)" />
+            <path d="M48 62 Q50 64 52 62" fill="none" stroke="var(--accent-color)" stroke-width="2"
+                stroke-linecap="round" />
+            <line x1="50" y1="30" x2="50" y2="20" stroke="var(--accent-color)" stroke-width="2" />
+            <circle cx="50" cy="18" r="3" fill="var(--accent-color)" />
+        </svg>
+    </div>
+
+    <a href="https://play.google.com/store/apps/details?id=com.techosis.epica&hl=en_IN" target="_blank"
+        class="floating-download-btn" id="floatingDownload">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256.6L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-10.3 18-28.5-1.2-36.3zM104.6 499l220.7-221.2 60.1 60.1L104.6 499z"
+                fill="white" />
+        </svg>
+        <span class="tooltip">Get on Play Store</span>
+    </a>
+
+    <!-- Immersive Controls -->
+    <div class="immersive-controls">
+        <div class="mood-switcher" title="Change Mood">
+            <button class="mood-btn active" data-mood="dawn" title="Dawn Mood">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+            </button>
+            <button class="mood-btn" data-mood="midnight" title="Midnight Mood">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="mood-btn" data-mood="forest" title="Forest Mood">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 2L19 12H15V22H9V12H5L12 2Z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
